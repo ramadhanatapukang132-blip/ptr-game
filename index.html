@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiGestiEdu - Game Sistem Pencernaan</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e8f6ff;
+    color: #26354a;
+}
+
+header {
+    background: #168ac5;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px #00000015;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #168ac5;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #168ac5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 6px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #086b9e;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+.organ {
+    background: #e8f6ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.organ span {
+    font-size: 35px;
+    margin-right: 10px;
+}
+
+.question {
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    background: #e8f6ff;
+    color: #26354a;
+    border: 2px solid #168ac5;
+}
+
+.answer:hover {
+    background: #bce7ff;
+}
+
+#feedback {
+    font-weight: bold;
+    margin: 15px;
+}
+
+#score {
+    font-size: 35px;
+    color: #168ac5;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #567;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧬 DiGestiEdu</h1>
+    <p>Game Edukasi Sistem Pencernaan Manusia</p>
+</header>
+
+<div class="container">
+
+    <!-- HALAMAN UTAMA -->
+    <section id="home" class="card">
+        <h2>Selamat Datang!</h2>
+        <p>
+            Ayo belajar mengenal organ pencernaan manusia
+            melalui permainan yang menyenangkan!
+        </p>
+
+        <div style="font-size:80px; margin:20px;">
+            🧑‍⚕️
+        </div>
+
+        <button onclick="showPage('menu')">
+            MULAI BELAJAR
+        </button>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="card hidden">
+        <h2>Menu Pembelajaran</h2>
+        <p>Pilih kegiatan yang ingin kamu lakukan.</p>
+
+        <div class="menu">
+            <button onclick="showPage('materi')">
+                📚 Materi
+            </button>
+
+            <button onclick="showPage('game')">
+                🎮 Game Urutan Organ
+            </button>
+
+            <button onclick="startQuiz()">
+                📝 Kuis
+            </button>
+        </div>
+    </section>
+
+    <!-- MATERI -->
+    <section id="materi" class="card hidden">
+        <h2>Mengenal Organ Pencernaan</h2>
+
+        <div class="organ">
+            <span>👄</span>
+            <b>1. Mulut</b>
+            <p>Mengunyah dan menghancurkan makanan
+            menjadi bagian yang lebih kecil.</p>
+        </div>
+
+        <div class="organ">
+            <span>⬇️</span>
+            <b>2. Kerongkongan</b>
+            <p>Menyalurkan makanan dari mulut menuju lambung.</p>
+        </div>
+
+        <div class="organ">
+            <span>🫃</span>
+            <b>3. Lambung</b>
+            <p>Mengolah makanan dengan bantuan asam
+            dan enzim pencernaan.</p>
+        </div>
+
+        <div class="organ">
+            <span>〰️</span>
+            <b>4. Usus Halus</b>
+            <p>Menyerap sebagian besar zat gizi dari makanan.</p>
+        </div>
+
+        <div class="organ">
+            <span>🌀</span>
+            <b>5. Usus Besar</b>
+            <p>Menyerap air dan membentuk feses.</p>
+        </div>
+
+        <div class="organ">
+            <span>🚻</span>
+            <b>6. Rektum dan Anus</b>
+            <p>Rektum menyimpan feses sementara,
+            kemudian anus menjadi tempat keluarnya feses.</p>
+        </div>
+
+        <button onclick="showPage('menu')">
+            Kembali ke Menu
+        </button>
+    </section>
+
+    <!-- GAME URUTAN -->
+    <section id="game" class="card hidden">
+        <h2>🎮 Susun Urutan Organ</h2>
+
+        <p>
+            Pilih organ pencernaan sesuai urutan
+            perjalanan makanan!
+        </p>
+
+        <p id="sequence" style="margin:20px;">
+            Jawaban kamu: Belum ada
+        </p>
+
+        <div id="organButtons"></div>
+
+        <p id="gameFeedback"></p>
+
+        <button onclick="checkSequence()">Periksa Jawaban</button>
+        <button onclick="resetGame()">Ulangi</button>
+        <button onclick="showPage('menu')">Menu</button>
+    </section>
+
+    <!-- KUIS -->
+    <section id="quiz" class="card hidden">
+        <h2>📝 Kuis Sistem Pencernaan</h2>
+
+        <p id="number"></p>
+        <div class="question" id="question"></div>
+
+        <div id="answers"></div>
+
+        <p id="feedback"></p>
+
+        <button id="next" class="hidden"
+            onclick="nextQuestion()">Soal Berikutnya</button>
+    </section>
+
+    <!-- HASIL -->
+    <section id="result" class="card hidden">
+        <h2>🏆 Hasil Permainan</h2>
+        <p>Skor akhir kamu:</p>
+
+        <div id="score"></div>
+
+        <p id="message" style="margin:20px;"></p>
+
+        <button onclick="startQuiz()">Main Lagi</button>
+        <button onclick="showPage('menu')">Menu Utama</button>
+    </section>
+
+</div>
+
+<footer>
+    <p>DiGestiEdu © 2026 | Belajar Sambil Bermain</p>
+</footer>
+
+<script>
+
+// NAVIGASI HALAMAN
+function showPage(page) {
+    document.querySelectorAll(".container section")
+    .forEach(section => section.classList.add("hidden"));
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+// GAME URUTAN ORGAN
+const organs = [
+    "Mulut",
+    "Kerongkongan",
+    "Lambung",
+    "Usus Halus",
+    "Usus Besar",
+    "Rektum dan Anus"
+];
+
+let selectedOrgans = [];
+
+function createGame() {
+    const container = document.getElementById("organButtons");
+    container.innerHTML = "";
+
+    let shuffled = [...organs].sort(() => Math.random() - 0.5);
+
+    shuffled.forEach(organ => {
+        let btn = document.createElement("button");
+        btn.textContent = organ;
+
+        btn.onclick = function() {
+            if (!selectedOrgans.includes(organ)) {
+                selectedOrgans.push(organ);
+                updateSequence();
+                btn.disabled = true;
+                btn.style.opacity = "0.5";
+            }
+        };
+
+        container.appendChild(btn);
+    });
+}
+
+function updateSequence() {
+    document.getElementById("sequence").textContent =
+        "Jawaban kamu: " + selectedOrgans.join(" → ");
+}
+
+function checkSequence() {
+    const correct = selectedOrgans.every(
+        (organ, index) => organ === organs[index]
+    );
+
+    let feedback = document.getElementById("gameFeedback");
+
+    if (selectedOrgans.length !== organs.length) {
+        feedback.textContent = "Lengkapi semua urutan organ dahulu!";
+        feedback.style.color = "orange";
+    } else if (correct) {
+        feedback.textContent = "Hebat! Urutan kamu benar! 🎉";
+        feedback.style.color = "green";
+    } else {
+        feedback.textContent = "Belum tepat. Coba pelajari lagi!";
+        feedback.style.color = "red";
+    }
+}
+
+function resetGame() {
+    selectedOrgans = [];
+    document.getElementById("sequence").textContent =
+        "Jawaban kamu: Belum ada";
+    document.getElementById("gameFeedback").textContent = "";
+    createGame();
+}
+
+createGame();
+
+// DATA KUIS
+const questions = [
+    {
+        q: "Di manakah makanan pertama kali masuk?",
+        a: ["Lambung", "Mulut", "Usus Halus", "Anus"],
+        correct: 1
+    },
+    {
+        q: "Organ yang menghubungkan mulut dengan lambung adalah?",
+        a: ["Usus Besar", "Hati", "Kerongkongan", "Anus"],
+        correct: 2
+    },
+    {
+        q: "Di manakah makanan diolah dengan bantuan asam lambung?",
+        a: ["Mulut", "Lambung", "Usus Besar", "Anus"],
+        correct: 1
+    },
+    {
+        q: "Organ yang menyerap sebagian besar zat gizi adalah?",
+        a: ["Usus Halus", "Kerongkongan", "Mulut", "Rektum"],
+        correct: 0
+    },
+    {
+        q: "Organ yang menyerap air dan membentuk feses adalah?",
+        a: ["Lambung", "Mulut", "Usus Besar", "Kerongkongan"],
+        correct: 2
+    }
+];
+
+let currentQuestion = 0;
+let totalScore = 0;
+let answered = false;
+
+function startQuiz() {
+    currentQuestion = 0;
+    totalScore = 0;
+    showPage("quiz");
+    displayQuestion();
+}
+
+function displayQuestion() {
+    answered = false;
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("number").textContent =
+        "Soal " + (currentQuestion + 1) +
+        " dari " + questions.length;
+
+    document.getElementById("question").textContent = q.q;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next").classList.add("hidden");
+
+    let answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        let btn = document.createElement("button");
+
+        btn.textContent = answer;
+        btn.className = "answer";
+
+        btn.onclick = () => checkAnswer(index);
+
+        answers.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    if (answered) return;
+
+    answered = true;
+
+    let q = questions[currentQuestion];
+
+    if (index === q.correct) {
+        totalScore += 20;
+
+        document.getElementById("feedback").textContent =
+            "Benar! Jawaban kamu hebat! 🎉";
+
+        document.getElementById("feedback").style.color = "green";
+    } else {
+        document.getElementById("feedback").textContent =
+            "Kurang tepat. Jawaban yang benar: " +
+            q.a[q.correct];
+
+        document.getElementById("feedback").style.color = "red";
+    }
+
+    document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        displayQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    showPage("result");
+
+    document.getElementById("score").textContent =
+        totalScore + " / 100";
+
+    let message = "";
+
+    if (totalScore === 100) {
+        message = "Luar biasa! Kamu sangat memahami materi! 🏆";
+    } else if (totalScore >= 60) {
+        message = "Bagus! Terus tingkatkan belajarmu!";
+    } else {
+        message = "Jangan menyerah! Ayo pelajari materi lagi!";
+    }
+
+    document.getElementById("message").textContent = message;
+}
+
+</script>
+
+</body>
+</html>
